@@ -1,0 +1,19 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+export default function HapusBPH({ params }: any) {
+  const router = useRouter();
+  const { id } = params;
+
+  useEffect(() => {
+    async function doDelete() {
+      await fetch(`http://localhost:5000/api/bph/${id}`, { method: "DELETE" });
+      router.push("/admin/bph");
+    }
+    doDelete();
+  }, [id, router]);
+
+  return <p>Menghapus...</p>;
+}
